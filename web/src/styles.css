@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink;
+    font-feature-settings: "ss01";
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-mountain-500;
+  }
+  ::selection {
+    @apply bg-sand-200;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-clay-600;
+  }
+  .h-display {
+    @apply font-display font-medium tracking-tight text-mountain-900;
+    font-variation-settings: "opsz" 48;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-forest-700 text-white hover:bg-forest-800;
+  }
+  .btn-secondary {
+    @apply btn border border-mountain-200 bg-white text-mountain-800 hover:border-mountain-400 hover:bg-mountain-50;
+  }
+  .btn-ghost {
+    @apply btn text-mountain-800 hover:bg-mountain-50;
+  }
+  .btn-light {
+    @apply btn bg-ivory text-mountain-900 hover:bg-white;
+  }
+  .card {
+    @apply rounded-xl border border-sand-200 bg-white;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-mountain-900;
+  }
+  .field-input {
+    @apply block min-h-11 w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-base text-ink shadow-sm transition-colors placeholder:text-sand-500 focus:border-mountain-500 focus:outline-none focus:ring-2 focus:ring-mountain-200 aria-[invalid=true]:border-clay-500;
+  }
+  .prose-text p + p {
+    @apply mt-4;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
