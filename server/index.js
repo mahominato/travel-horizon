@@ -8,6 +8,8 @@ import publicRoutes from "./routes/public.js";
 import adminRoutes from "./routes/admin.js";
 import { UPLOAD_DIR } from "./services/photos.js";
 import { headFor, sitemapXml, robotsTxt } from "./services/seo.js";
+import swaggerUi from "swagger-ui-express";
+import { openapi } from "./docs/openapi.js";
 
 const applied = migrate();
 if (applied.length) console.log("Applied migrations:", applied.join(", "));
@@ -29,6 +31,24 @@ app.use("/api", (req, res, next) => {
   res.setHeader("Cache-Control", "no-store");
   next();
 });
+// API documentation: Swagger UI at /api/docs, raw OpenAPI spec at /api/openapi.json.
+app.get("/api/openapi.json", (req, res) => res.json(openapi));
+app.use(
+  "/api/docs",
+  swaggerUi.serve,
+  swaggerUi.setup(openapi, {
+    customSiteTitle: "Travel Horizon API",
+    swaggerOptions: {
+      persistAuthorization: true,
+      displayRequestDuration: true,
+      // Admin write requests need this CSRF header; add it so "Try it out" works after POST /admin/login.
+      requestInterceptor: (req) => {
+        req.headers["X-Requested-With"] = "nomadbooking";
+        return req;
+      },
+    },
+  })
+);
 app.use("/api", publicRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api", (req, res, next) => next(new HttpError(404, "Not found")));
